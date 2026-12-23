@@ -1,0 +1,15 @@
+if SHIELD_CUSTOM_Q1_SUPER_MINI_NRF52840
+
+config ZMK_KEYBOARD_NAME
+    default "Q1 ZMK"
+
+config SPI
+    default y
+
+config EC11
+    default y
+
+config ZMK_SLEEP
+    default y
+
+endif

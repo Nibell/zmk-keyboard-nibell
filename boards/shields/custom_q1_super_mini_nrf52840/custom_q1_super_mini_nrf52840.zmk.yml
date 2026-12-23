@@ -1,0 +1,10 @@
+file_format: "1"
+id: custom_q1_super_mini_nrf52840
+name: Keychron Q1 V2 ISO, SuperMini nRF52840
+type: shield
+url: https://github.com/Nibell/Keyboards/tree/main/custom-q1-super-mini-nRF52840
+requires: [pro_micro]
+features:
+  - keys
+  - encoder
+  - studio

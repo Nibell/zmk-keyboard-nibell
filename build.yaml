@@ -1,0 +1,7 @@
+# CI build of this module (ZMK's build-user-config workflow adds the repo as an extra module).
+include:
+  - board: nice_nano//zmk
+    shield: custom_q1_super_mini_nrf52840
+    snippet: studio-rpc-usb-uart
+  - board: nice_nano//zmk
+    shield: settings_reset

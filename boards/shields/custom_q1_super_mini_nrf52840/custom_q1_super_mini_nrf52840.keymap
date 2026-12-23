@@ -1,0 +1,87 @@
+/*
+ * Keychron Q1 V2 knob, ISO (Nordic). Keycodes are US names: set the OS layout to Swedish/Nordic
+ * and they print the Nordic legends (SEMI = Ö, SQT = Ä, LBKT = Å, NON_US_BSLH = <).
+ *
+ * Win layout is the default. Fn+M = Mac, Fn+W = Win.
+ * Fn+1..5 = Bluetooth profile, Fn+0 = clear profile, Fn+U = USB, Fn+B = Bluetooth output.
+ * Hold Fn+Del 2 s = off (any key wakes it, still charges on USB if the power switch is on).
+ * Fn+Backspace = unlock ZMK Studio, Fn+Esc = bootloader (or double-tap RESET).
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+
+#define WIN_BASE 0
+#define WIN_FN   1
+#define MAC_BASE 2
+#define MAC_FN   3
+
+#define FN_ROW1 &trans &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans &trans &trans &trans &bt BT_CLR &trans &trans &studio_unlock &trans
+#define FN_ROW2 &trans &trans &to WIN_BASE &trans &trans &trans &trans &out OUT_USB &trans &trans &trans &trans &trans &trans &kp END
+#define FN_ROW3 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp INS
+#define FN_ROW4 &trans &trans &trans &trans &trans &trans &out OUT_BLE &trans &to MAC_BASE &trans &trans &trans &trans &trans
+#define FN_ROW5 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+
+&soft_off {
+    hold-time-ms = <2000>;
+};
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        win_base {
+            display-name = "Win";
+            bindings = <
+&kp ESC   &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11   &kp F12   &kp DEL   &kp C_MUTE
+&kp GRAVE &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0   &kp MINUS &kp EQUAL &kp BSPC  &kp PG_UP
+&kp TAB   &kp Q   &kp W   &kp E   &kp R   &kp T   &kp Y   &kp U   &kp I   &kp O   &kp P    &kp LBKT  &kp RBKT  &kp RET   &kp PG_DN
+&kp CAPS  &kp A   &kp S   &kp D   &kp F   &kp G   &kp H   &kp J   &kp K   &kp L   &kp SEMI &kp SQT   &kp NON_US_HASH     &kp HOME
+&kp LSHFT &kp NON_US_BSLH &kp Z &kp X &kp C &kp V &kp B   &kp N   &kp M   &kp COMMA &kp DOT &kp FSLH &kp RSHFT          &kp UP
+&kp LCTRL &kp LGUI &kp LALT          &kp SPACE           &kp RALT &mo WIN_FN &kp RCTRL &kp LEFT &kp DOWN &kp RIGHT
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        win_fn {
+            display-name = "Win Fn";
+            bindings = <
+&bootloader &kp C_BRI_DN &kp C_BRI_UP &kp LG(TAB) &kp LG(E) &trans &trans &kp C_PREV &kp C_PP &kp C_NEXT &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &soft_off &trans
+FN_ROW1
+FN_ROW2
+FN_ROW3
+FN_ROW4
+FN_ROW5
+            >;
+            sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
+        };
+
+        mac_base {
+            display-name = "Mac";
+            bindings = <
+&kp ESC   &kp C_BRI_DN &kp C_BRI_UP &kp F3 &kp F4 &kp F5 &kp F6 &kp C_PREV &kp C_PP &kp C_NEXT &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &kp DEL &kp C_MUTE
+&kp GRAVE &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0   &kp MINUS &kp EQUAL &kp BSPC  &kp PG_UP
+&kp TAB   &kp Q   &kp W   &kp E   &kp R   &kp T   &kp Y   &kp U   &kp I   &kp O   &kp P    &kp LBKT  &kp RBKT  &kp RET   &kp PG_DN
+&kp CAPS  &kp A   &kp S   &kp D   &kp F   &kp G   &kp H   &kp J   &kp K   &kp L   &kp SEMI &kp SQT   &kp NON_US_HASH     &kp HOME
+&kp LSHFT &kp NON_US_BSLH &kp Z &kp X &kp C &kp V &kp B   &kp N   &kp M   &kp COMMA &kp DOT &kp FSLH &kp RSHFT          &kp UP
+&kp LCTRL &kp LALT &kp LGUI          &kp SPACE           &kp RGUI &mo MAC_FN &kp RCTRL &kp LEFT &kp DOWN &kp RIGHT
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        mac_fn {
+            display-name = "Mac Fn";
+            bindings = <
+&bootloader &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &soft_off &trans
+FN_ROW1
+FN_ROW2
+FN_ROW3
+FN_ROW4
+FN_ROW5
+            >;
+            sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
+        };
+    };
+};
