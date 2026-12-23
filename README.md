@@ -23,8 +23,11 @@ With [ZMK CLI](https://github.com/zmkfirmware/zmk-cli), in your zmk-config:
 
 ```sh
 zmk module add https://github.com/Nibell/zmk-keyboard-nibell main
-zmk keyboard add   # pick "Keychron Q1 V2 ISO, SuperMini nRF52840", then nice!nano
+zmk keyboard add -k custom_q1_super_mini_nrf52840 -c nice_nano@2.0.0//zmk
 ```
+
+Then add `snippet: studio-rpc-usb-uart` and a `settings_reset` entry to `build.yaml`, like below. A new `zmk init` config
+uses ZMK `v0.3`: change it to `main` in `config/west.yml` and in `.github/workflows/build.yml` (`build-user-config.yml@main`).
 
 Or by hand, in `config/west.yml`:
 
